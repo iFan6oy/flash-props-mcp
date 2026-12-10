@@ -57,7 +57,7 @@ Send your API key in the Authorization header:
 Authorization: Bearer <your_api_key>
 ```
 
-Anonymous access works for **capability discovery** (`list_sports`, `get_market_metadata`) so a client can inspect current coverage on first run. Retrieving board data requires at least a free key. Get one at **https://api.flashodds.live/billing/free**.
+Anonymous access works for **capability discovery** (`list_sports`, `get_market_metadata`, `get_capabilities`) and **`get_plan_status`**, so a client can inspect current coverage and the plan ladder on first run. MCP protocol messages (`initialize`, `tools/list`, pings) never count against the daily quota; each `tools/call` counts once. Retrieving board data requires at least a free key. Get one at **https://api.flashodds.live/billing/free**.
 
 ### Claude Desktop
 
@@ -94,6 +94,18 @@ The access ladder below is generated from the hosted contract. Do not edit it by
 | `get_prop_history` | Builder limited (latest 25 points); Pro full |
 | `scan_movers` | Builder limited (top 25 movers); Pro full |
 | `get_leaders` | Free top 3; Builder top 10; Pro top 100 |
+| `get_player_record` | Free+ |
+| `get_capabilities` | Anonymous capability discovery |
+| `resolve_entity` | Free+; candidates capped per tier (Free 5; Builder/Pro 10) |
+| `ask_record` | Free+ |
+| `get_game_log` | Free+ |
+| `compare_players` | Free+; counts as one Record batch unit per 5 players |
+| `resolve_outcome` | Free+; Resolve budget per day (Free 100; Builder 5,000; Pro 50,000) |
+| `resolve_slip` | Free+; legs per slip (Free 6; Builder 12; Pro 20), each leg counts against the Resolve budget |
+| `get_projection` | Free+; published models only (nfl, ncaaf); board rows capped per tier (Free 15 rows, Builder 100, Pro 3,000, Enterprise 5,000) |
+| `get_scorecard` | Free+; published sports only (nfl, ncaaf) |
+| `batch_context` | Free+; each item is gated and charged as its own tool call |
+| `get_plan_status` | Anonymous (keyless limits + plan ladder); with a key, that key's plan and usage today |
 <!-- contract:tools:end -->
 
 What each tool returns:
@@ -110,6 +122,17 @@ What each tool returns:
 - `get_prop_history`: chronological line and odds history for a prop
 - `scan_movers`: biggest line movers in a window
 - `get_leaders`: ranked boards for gap, form, and sample strength
+- `get_plan_status`: your plan, today's metered usage, the reset time and the plan ladder (works without a key)
+- `get_capabilities`: what each sport supports and what is blocked, per data family
+- `resolve_entity`: resolve a player or team name to a stable Flash id, or get the candidates when a name is shared
+- `get_player_record` / `ask_record`: how often a player reached a number over which games (descriptive history, not a prediction)
+- `get_game_log`: a compact game log with a column allowlist
+- `compare_players`: two to four players on one Record question
+- `resolve_outcome`: settle an over/under line against the recorded stat, with a receipt
+- `resolve_slip`: settle a multi-leg slip, leg by leg
+- `get_projection`: a Flash projection for a player, from published models only
+- `get_scorecard`: how accurate a published Flash model has been against settled results
+- `batch_context`: several of the questions above in one call, under a token budget, each gated and charged as its own call
 
 REST and MCP share the same entitlement shaping, so a key sees the same product tier regardless of transport.
 

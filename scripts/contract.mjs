@@ -276,7 +276,9 @@ function checkToolCoverage(readme, c, fail) {
 	const mentioned = new Set([...readme.matchAll(TOOL_NAME_RE)].map((m) => m[1]));
 	// Any tool-shaped identifier in a table row's first cell counts as "listed".
 	const tableListed = new Set([...readme.matchAll(/^\|\s*`([a-z0-9_]+)`\s*\|/gm)].map((m) => m[1]));
-	for (const t of contractTools) if (!mentioned.has(t)) fail(`README.md omits MCP tool \`${t}\` that the contract exposes`);
+	// A contract tool counts as documented when its exact backticked name appears, whatever its verb
+	// (resolve_, ask_, compare_, batch_ ...). TOOL_NAME_RE only finds tool-shaped names to flag unknown ones.
+	for (const t of contractTools) if (!mentioned.has(t) && !readme.includes('`' + t + '`')) fail(`README.md omits MCP tool \`${t}\` that the contract exposes`);
 	for (const t of new Set([...mentioned, ...tableListed])) if (!contractTools.has(t)) fail(`README.md lists tool \`${t}\` which is not in contract mcp.tools`);
 }
 
