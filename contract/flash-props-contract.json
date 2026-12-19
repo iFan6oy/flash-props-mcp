@@ -1,6 +1,6 @@
 {
 	"contractVersion": 1,
-	"apiVersion": "1.4.1",
+	"apiVersion": "1.5.0",
 	"generatedFrom": [
 		"src/config/tiers.ts",
 		"src/config/family-limits.ts",
@@ -350,6 +350,10 @@
 			{
 				"name": "get_plan_status",
 				"access": "Anonymous (keyless limits + plan ladder); with a key, that key's plan and usage today"
+			},
+			{
+				"name": "get_coverage_status",
+				"access": "Free+; every sport, not sport-gated"
 			}
 		]
 	},

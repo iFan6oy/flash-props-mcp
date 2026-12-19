@@ -106,6 +106,7 @@ The access ladder below is generated from the hosted contract. Do not edit it by
 | `get_scorecard` | Free+; published sports only (nfl, ncaaf) |
 | `batch_context` | Free+; each item is gated and charged as its own tool call |
 | `get_plan_status` | Anonymous (keyless limits + plan ladder); with a key, that key's plan and usage today |
+| `get_coverage_status` | Free+; every sport, not sport-gated |
 <!-- contract:tools:end -->
 
 What each tool returns:
