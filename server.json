@@ -15,16 +15,16 @@
 			"headers": [
 				{
 					"name": "Authorization",
-					"description": "Your Flash Props API key, as a Bearer token.",
-					"isRequired": true,
+					"description": "Your Flash Props API key, as a Bearer token. Optional: without one the server answers capability discovery, short previews and get_plan_status.",
+					"isRequired": false,
 					"isSecret": true,
 					"value": "Bearer {api_key}"
 				}
 			],
 			"variables": {
 				"api_key": {
-					"description": "Your Flash Props API key. Get a free one at https://api.flashodds.live/.",
-					"isRequired": true,
+					"description": "Your Flash Props API key. Get a free one at https://api.flashodds.live/. Leave empty for keyless discovery.",
+					"isRequired": false,
 					"isSecret": true
 				}
 			}

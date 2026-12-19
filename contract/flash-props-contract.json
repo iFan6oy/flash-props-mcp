@@ -350,6 +350,10 @@
 			{
 				"name": "get_plan_status",
 				"access": "Anonymous (keyless limits + plan ladder); with a key, that key's plan and usage today"
+			},
+			{
+				"name": "get_coverage_status",
+				"access": "Free+; every sport, not sport-gated"
 			}
 		]
 	},
